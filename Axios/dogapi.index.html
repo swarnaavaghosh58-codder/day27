@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Picture Generator</title>
+</head>
+<body>
+  <h1>Random Dog Picture</h1>
+  <button id="btn">Get Dog Picture</button>
+  <br><br>
+
+  <!-- Clickable image -->
+  <a id="dogLink" href="#" target="_blank">
+    <img id="dogImage" src="" alt="Dog will appear here" width="300">
+  </a>
+
+  <script>
+    let btn = document.querySelector("#btn");
+    let img = document.querySelector("#dogImage");
+    let link = document.querySelector("#dogLink");
+    let url = "https://dog.ceo/api/breeds/image/random";
+
+    async function getDogImage() {
+      try {
+        let res = await fetch(url);
+        let data = await res.json();
+        return data.message; // ✅ image link
+      } catch (e) {
+        console.error("ERROR -", e);
+        return "";
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      let imgUrl = await getDogImage();
+      if (imgUrl) {
+        img.src = imgUrl;   // show picture
+        link.href = imgUrl; // make it clickable
+        console.log("Dog picture link:", imgUrl); // ✅ show in console
+      } else {
+        img.alt = "No image found";
+        link.removeAttribute("href");
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+ 
+ 

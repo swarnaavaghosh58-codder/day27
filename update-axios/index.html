@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Finder</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <h1>Find Universities by Country</h1>
+  <input type="text" id="countryInput" placeholder="Enter country name">
+  <button id="btn">Get Universities</button>
+
+  <ul id="result"></ul>
+
+  <script>
+    let btn = document.querySelector("#btn");
+    let url = "http://universities.hipolabs.com/search?country=";
+
+    btn.addEventListener("click", async () => {
+      let country = document.querySelector("#countryInput").value;
+      console.log("Country:", country);
+      let colleges = await getColleges(country);
+      showColleges(colleges);
+    });
+
+    async function getColleges(country) {
+      try {
+        let res = await axios.get(url + country);
+        console.log(res.data); // ✅ log in console
+        return res.data;
+      } catch (e) {
+        console.error("ERROR -", e);
+        return [];
+      }
+    }
+
+    function showColleges(colleges) {
+      let list = document.querySelector("#result");
+      list.innerHTML = ""; // clear old results
+      colleges.forEach(c => {
+        let li = document.createElement("li");
+        li.innerText = c.name;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+    <h1>Get random cat facts </h1>
+    <button> show new fact </button>
+    <p id =" result "></p>
+    <script src="app.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Facts</title>
+</head>
+<body>
+  <h1>Cat Fact Generator</h1>
+  <button id="btn">Get Cat Fact</button>
+  <p id="result">Click the button to get a cat fact!</p>
+
+  <script>
+    let btn = document.querySelector("#btn");
+    let url = "https://catfact.ninja/fact";
+
+    async function getFacts() {
+      try {
+        let res = await fetch(url);
+        let data = await res.json();
+        return data.fact;
+      } catch (e) {
+        console.error("error-r", e);
+        return "No fact found";
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      let fact = await getFacts();
+      console.log(fact);
+      let p = document.querySelector("#result");
+      p.innerText = fact;
+    });
+  </script>
+</body>
+</html>
